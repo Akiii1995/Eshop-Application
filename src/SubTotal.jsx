@@ -1,16 +1,18 @@
 import CurrencyInput from "react-currency-input-field";
 import "./SubTotal.css"
+import { useStateValue } from "./StateProvider";
+import { getBasketTotal } from "./reducer";
 
 function SubTotal() {
-  const value = 0;
+  const [{basket}] = useStateValue();
 
   return (
     <div className="subtotal">
       <p>
-        Subtotal (0 items):{" "}
+        Subtotal ({basket.length} items):{" "}
         <strong>
           <CurrencyInput
-            value={value}
+            value={getBasketTotal(basket)}
             prefix="$"
             decimalsLimit={2}
             disableGroupSeparators={false}
@@ -20,9 +22,11 @@ function SubTotal() {
         </strong>
       </p>
 
-      <small className="subtotal__gift">
-        <input type="checkbox" /> This order contains a gift
-      </small>
+      <label className="subtotal__gift">
+        <input type="checkbox" />
+        This order contains a gift
+      </label>
+
       <button>Proceed to Checkout</button>
     </div>
   );

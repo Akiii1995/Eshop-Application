@@ -1,24 +1,34 @@
 import "./CheckoutProduct.css"
+import { useStateValue } from "./StateProvider";
 
 
 
-function CheckoutProduct(){
+function CheckoutProduct({id,title,image,price,rating}){
+  const [{basket},dispatch] = useStateValue()
+  const removeFromBasket=()=>{
+    dispatch({
+      type: "REMOVE_FROM_BASKET",
+      id:id,
+    })
+  }
   return(
-    
       <div className="checkoutProduct">
-        <img src="https://images-na.ssl-images-amazon.com/images/I/71mEsHyzSCL._SL1000_.jpg" alt="" className="checkoutProduct__image" />
-
+        <img src={image} alt="" className="checkoutProduct__image" />
         <div className="checkoutProduct__info">
           <div className="checkoutProduct__title">
-            <p>Bennett Mystic 15.6 inch Laptop Shoulder Messenger Sling Office Bag, Water Repellent Fabric for Men and Women (Blue)</p>
+            <p>{title}</p>
             <p className="checkoutProduct__price">
               <small>$</small>
-              <strong>20</strong>
+              <strong>{price}</strong>
             </p>
             <div className="checkoutProduct__rating">
-              ⭐
+              {Array(rating)
+                .fill()
+                .map((_, i) => (
+                  <p key={i}>⭐</p>
+              ))}
             </div>
-            <button>Remove From Basket</button>
+            <button onClick={removeFromBasket}>Remove From Basket</button>
           </div>
         </div>
       </div>

@@ -35,7 +35,11 @@ function Product({ id, title, price, rating, image }) {
         </div>
       </div>
 
-      <img src={image} alt="product-image" />
+      <div className="product__imageContainer">
+        <img className="product__image" src={image} alt="" />
+        <span className="zoomIcon">🔍</span>
+      </div>
+
 
       <button onClick={addToBasket}>Add to Basket</button>
     </div>
