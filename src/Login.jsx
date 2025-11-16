@@ -20,7 +20,7 @@ function Login() {
       .catch((error) => {
         if (error.code === "auth/user-not-found") {
           alert("User does not exist. Redirecting to Signup.");
-          navigate("/signup");  // 🔥 Go to signup page
+          navigate("/signup");  //  Go to signup page
         } else if (error.code === "auth/wrong-password") {
           alert("Incorrect password!");
         } else {
@@ -71,7 +71,7 @@ function Login() {
           Ads Notice.
         </p>
 
-        {/* 🔥 This will navigate to Signup page */}
+        {/* This will navigate to Signup page */}
         <button
           className="login__registerButton"
           onClick={() => navigate("/signup")}

@@ -23,7 +23,7 @@ function Header() {
       <Link to="/" style={{ textDecoration: "none" }}>
         <div className="header__logo">
           <StorefrontIcon className="header__logoImage" fontSize="large" />
-          <h2 className="header__logoTitle">Amazon</h2>
+          <h2 className="header__logoTitle">Amazon Clone</h2>
         </div>
       </Link>
 

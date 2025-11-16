@@ -15,8 +15,7 @@ function CheckoutProduct({id,title,image,price,rating}){
       <div className="checkoutProduct">
         <img src={image} alt="" className="checkoutProduct__image" />
         <div className="checkoutProduct__info">
-          <div className="checkoutProduct__title">
-            <p>{title}</p>
+            <p className="checkoutProduct__title">{title}</p>
             <p className="checkoutProduct__price">
               <small>$</small>
               <strong>{price}</strong>
@@ -30,7 +29,6 @@ function CheckoutProduct({id,title,image,price,rating}){
             </div>
             <button onClick={removeFromBasket}>Remove From Basket</button>
           </div>
-        </div>
       </div>
   )
 }
