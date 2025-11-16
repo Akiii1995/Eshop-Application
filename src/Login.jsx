@@ -42,7 +42,7 @@ function Login() {
       </Link>
 
       <div className="login__container">
-        <h1>Sign-in</h1>
+        <h1>Log In</h1>
 
         <form>
           <h5>E-mail</h5>
