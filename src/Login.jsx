@@ -3,8 +3,7 @@ import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 import { auth } from "./Firebase";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -13,23 +12,21 @@ function Login() {
 
   const signIn = (e) => {
     e.preventDefault();
+
     signInWithEmailAndPassword(auth, email, password)
-      .then((auth) => {
+      .then((authUser) => {
         navigate("/");
       })
-      .catch((error) => alert(error.message));
-  };
-
-  const register = (e) => {
-    e.preventDefault();
-    createUserWithEmailAndPassword(auth, email, password)
-      .then((auth) => {
-        if (auth) {
-          navigate("/");
+      .catch((error) => {
+        if (error.code === "auth/user-not-found") {
+          alert("User does not exist. Redirecting to Signup.");
+          navigate("/signup");  // 🔥 Go to signup page
+        } else if (error.code === "auth/wrong-password") {
+          alert("Incorrect password!");
+        } else {
+          alert(error.message);
         }
-        
-      })
-      .catch((error) => alert(error.message));
+      });
   };
 
   return (
@@ -74,7 +71,10 @@ function Login() {
           Ads Notice.
         </p>
 
-        <button className="login__registerButton" onClick={register}
+        {/* 🔥 This will navigate to Signup page */}
+        <button
+          className="login__registerButton"
+          onClick={() => navigate("/signup")}
         >
           Create your eShop Account
         </button>
