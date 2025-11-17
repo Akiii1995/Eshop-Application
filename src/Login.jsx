@@ -34,7 +34,7 @@ function Login() {
       <Link to="/" style={{ textDecoration: "none" }}>
         <div className="login__logo">
           <StorefrontIcon className="login__logoImage" fontSize="large" />
-          <h2 className="login__logoTitle">Amazon Shop</h2>
+          <h2 className="login__logoTitle">Amazon Clone</h2>
         </div>
       </Link>
 
@@ -76,7 +76,7 @@ function Login() {
           className="login__registerButton"
           onClick={() => navigate("/signup")}
         >
-          Create your eShop Account
+          Create your Amazon Clone Account
         </button>
       </div>
     </div>

@@ -27,7 +27,7 @@ function Signup() {
       <Link to="/" style={{ textDecoration: "none" }}>
         <div className="signup__logo">
           <StorefrontIcon fontSize="large" className="signup__logoImage" />
-          <h2 className="signup__logoTitle">Amazon Shop</h2>
+          <h2 className="signup__logoTitle">Amazon Clone</h2>
         </div>
       </Link>
 
@@ -55,7 +55,7 @@ function Signup() {
         </form>
 
         <p>
-          By creating your account, you agree to the Amazon Shop Conditions of Use.
+          By creating your account, you agree to the Amazon Clone Conditions of Use.
         </p>
 
         <Link to="/login">

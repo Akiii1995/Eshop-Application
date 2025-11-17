@@ -1,25 +1,21 @@
-import CurrencyInput from "react-currency-input-field";
-import "./SubTotal.css"
+import "./SubTotal.css";
 import { useStateValue } from "./StateProvider";
 import { getBasketTotal } from "./reducer";
 
 function SubTotal() {
-  const [{basket}] = useStateValue();
+  const [{ basket }] = useStateValue();
+
+  const formatCurrency = (value) =>
+    value.toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+    });
 
   return (
     <div className="subtotal">
       <p>
         Subtotal ({basket.length} items):{" "}
-        <strong>
-          <CurrencyInput
-            value={getBasketTotal(basket)}
-            prefix="$"
-            decimalsLimit={2}
-            disableGroupSeparators={false}
-            readOnly
-            className="currency-display"
-          />
-        </strong>
+        <strong>{formatCurrency(getBasketTotal(basket))}</strong>
       </p>
 
       <label className="subtotal__gift">
